@@ -17,7 +17,7 @@ with SwiftUI, AppKit and UIKit views.
 Swift Package Manager:
 
 ```swift
-.package(url: "https://github.com/bastel-code-org//ImageScheduler.git", from: "1.1.0")
+.package(url: "https://github.com/bastel-code-org//ImageScheduler.git", from: "1.1.3")
 ```
 
 ## Defining a schedule
