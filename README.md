@@ -1,5 +1,7 @@
 # ImageScheduler
-[![Version](https://shields.io)](https://github.com) [![Stars](https://shields.io)](https://github.com)
+[![Version](https://shields.io)](https://github.com)
+[![Stars](https://shields.io)](https://github.com)
+[![License](https://shields.io)](https://github.com)
 
 
 Show the right image at the right time – one-time windows, daily, weekly, monthly or yearly
@@ -15,7 +17,7 @@ with SwiftUI, AppKit and UIKit views.
 Swift Package Manager:
 
 ```swift
-.package(url: "https://github.com/webfalter/ImageScheduler.git", from: "1.1.0")
+.package(url: "https://github.com/bastel-code-org//ImageScheduler.git", from: "1.1.0")
 ```
 
 ## Defining a schedule
