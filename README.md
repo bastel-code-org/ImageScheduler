@@ -1,5 +1,6 @@
 # ImageScheduler
-[![download-badge](https://img.shields.io/github/downloads/webfalter/ImageScheduler/total.svg?style=flat-square "Download status")](https://github.com/webfalter/ImageScheduler/releases/latest "Download status")
+[![Version](https://shields.io)](https://github.com) [![Stars](https://shields.io)](https://github.com)
+
 
 Show the right image at the right time – one-time windows, daily, weekly, monthly or yearly
 repetition, priorities and a fallback. Switches exactly at the boundary (no polling) and comes
