@@ -1,7 +1,7 @@
 # ImageScheduler
-[![Version](https://shields.io)](https://github.com)
-[![Stars](https://shields.io)](https://github.com)
-[![License](https://shields.io)](https://github.com)
+[![Version](https://img(PUNKT)shields(PUNKT)io/github/v/tag/bastel-code-org/ImageScheduler(PUNKT)svg?style=flat-square)](https://github(PUNKT)com/bastel-code-org/ImageScheduler/tags)
+[![Stars](https://img(PUNKT)shields(PUNKT)io/github/stars/bastel-code-org/ImageScheduler(PUNKT)svg?style=flat-square)](https://github(PUNKT)com/bastel-code-org/ImageScheduler/stargazers)
+[![License](https://img(PUNKT)shields(PUNKT)io/github/license/bastel-code-org/ImageScheduler(PUNKT)svg?style=flat-square)](https://github(PUNKT)com/bastel-code-org/ImageScheduler/blob/main/LICENSE)
 
 
 Show the right image at the right time – one-time windows, daily, weekly, monthly or yearly
