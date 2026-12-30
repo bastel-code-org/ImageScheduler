@@ -116,6 +116,20 @@ final class ImageSchedulerTests: XCTestCase {
         XCTAssertFalse(item.isActive(at: d(2027, 1, 7, 0, 0, 1), calendar: cal))
     }
 
+    func testYearlyEndingOnLastDayOfFebruary() {
+        let february = ImageSchedulerItem.yearly(from: .init(2, 1), to: .init(2, 28), name: "february", calendar: cal)
+        XCTAssertTrue(february.isActive(at: d(2026, 2, 28, 12), calendar: cal))
+        XCTAssertFalse(february.isActive(at: d(2026, 3, 1, 0, 0, 1), calendar: cal))
+        XCTAssertTrue(february.isActive(at: d(2028, 2, 28, 12), calendar: cal))
+        XCTAssertFalse(february.isActive(at: d(2028, 2, 29, 12), calendar: cal))
+
+        let leap = ImageSchedulerItem.yearly(from: .init(2, 1), to: .init(2, 29), name: "leap", calendar: cal)
+        XCTAssertTrue(leap.isActive(at: d(2026, 2, 28, 12), calendar: cal))
+        XCTAssertFalse(leap.isActive(at: d(2026, 3, 1, 0, 0, 1), calendar: cal))
+        XCTAssertTrue(leap.isActive(at: d(2028, 2, 29, 12), calendar: cal))
+        XCTAssertFalse(leap.isActive(at: d(2028, 3, 1, 0, 0, 1), calendar: cal))
+    }
+
     func testStarting() {
         let door = ImageSchedulerItem.starting(d(2026, 12, 5), name: "door-5")
         XCTAssertFalse(door.isActive(at: d(2026, 12, 4, 23, 59, 59), calendar: cal))

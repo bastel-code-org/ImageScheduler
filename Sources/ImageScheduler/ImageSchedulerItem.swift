@@ -104,9 +104,22 @@ public struct ImageSchedulerItem: Hashable, Sendable {
     private func occurrence(index: Int, step: (component: Calendar.Component, value: Int),
                             calendar: Calendar) -> DateInterval? {
         guard let s = calendar.date(byAdding: step.component, value: index * step.value, to: start),
-              let e = calendar.date(byAdding: step.component, value: index * step.value, to: end),
+              let e = occurrenceEnd(index: index, step: step, calendar: calendar),
               e >= s else { return nil }
         return DateInterval(start: s, end: e)
+    }
+
+    private func occurrenceEnd(index: Int, step: (component: Calendar.Component, value: Int),
+                               calendar: Calendar) -> Date? {
+        // A yearly window ending at midnight ends with the previous day, so that day is what repeats.
+        // Repeating midnight itself would turn "end of Feb 28" (= Feb 29, 00:00 in a leap year)
+        // into Feb 28, 00:00 in other years and lose the whole last day.
+        if recurrence == .yearly, end > start, calendar.startOfDay(for: end) == end {
+            return calendar.date(byAdding: .day, value: -1, to: end)
+                .flatMap { calendar.date(byAdding: step.component, value: index * step.value, to: $0) }
+                .flatMap { calendar.date(byAdding: .day, value: 1, to: $0) }
+        }
+        return calendar.date(byAdding: step.component, value: index * step.value, to: end)
     }
 
     static func instant(after date: Date) -> Date {

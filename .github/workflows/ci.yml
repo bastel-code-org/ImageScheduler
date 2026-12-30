@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # wird von release.yml vor jeder Veröffentlichung aufgerufen
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Swift (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-latest] # Intel und Apple Silicon
+    steps:
+      - uses: actions/checkout@v7
+      - name: Versionen
+        run: swift --version
+      - name: Bauen (Release)
+        run: swift build -c release
+      - name: Testen
+        run: swift test
+
+  ios:
+    name: iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Für iOS bauen
+        run: xcodebuild build -scheme ImageScheduler -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO

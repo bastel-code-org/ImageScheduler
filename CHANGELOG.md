@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.4
+
+### Fixed
+- Yearly windows ending on February 28 (e.g. `.yearly(from: .init(2, 1), to: .init(2, 28), name:)`) were
+  not active on February 28 in non-leap years.
+- Installation URL in the README.
+
+## 1.1.3
+- Repository moved to [bastel-code-org](https://github.com/bastel-code-org/ImageScheduler).
+
 ## 1.1.0
 
 ### New
